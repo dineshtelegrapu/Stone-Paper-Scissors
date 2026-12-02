@@ -30,21 +30,21 @@ body{
     margin-bottom:25px;
 }
 
+/* Scoreboard: badges are now normal flex items (no fragile absolute positioning) */
 .score-board{
-    width:260px;
+    width:fit-content;
+    max-width:100%;
     margin:0 auto 25px;
     border:3px solid #2563eb;
     border-radius:15px;
-    padding:15px;
+    padding:12px 18px;
     display:flex;
     justify-content:center;
     align-items:center;
     gap:12px;
-    position:relative;
 }
 
 .badge{
-    position:absolute;
     background:#2563eb;
     color:#fff;
     padding:5px 12px;
@@ -53,23 +53,12 @@ body{
     font-weight:600;
 }
 
-#user-label{
-    left:-25px;
-    top:50%;
-    transform:translateY(-50%);
-}
-
-#computer-label{
-    right:-45px;
-    top:50%;
-    transform:translateY(-50%);
-}
-
 #user-score,
 #computer-score{
     font-size:2.2rem;
     font-weight:700;
     color:#111827;
+    min-width:1.2ch;
 }
 
 .colon{
@@ -79,6 +68,7 @@ body{
 
 .result{
     margin:25px 0;
+    min-height:2em;
 }
 
 #result-text{
@@ -87,13 +77,28 @@ body{
     color:#374151;
 }
 
+/* Both choices side by side with captions */
+.choices-display{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.choice-caption{
+    font-size:.9rem;
+    font-weight:600;
+    color:#6b7280;
+    margin-bottom:8px;
+}
+
+/* Fixed height so the page doesn't jump when images appear/disappear */
 .user-choice-image-container,
 .computer-choice-image-container{
     display:flex;
     justify-content:center;
-    gap:20px;
-    flex-wrap:wrap;
-    margin-bottom:25px;
+    min-height:110px;
 }
 
 .user-choice-image,
@@ -101,7 +106,6 @@ body{
     width:110px;
     height:110px;
     border-radius:50%;
-    border:2px solid #2563eb;
     object-fit:cover;
 }
 
@@ -126,14 +130,17 @@ body{
     transition:.3s;
 }
 
-.choice button:active{
+.choice button:hover:not(:disabled){
+    background:#1d4ed8;
+}
+
+.choice button:active:not(:disabled){
     transform:scale(.95);
 }
 
 .choice button:disabled{
     background:#9ca3af;
     cursor:not-allowed;
-    transform:none;
 }
 
 .restart-game{
@@ -143,6 +150,7 @@ body{
 #restart-game{
     padding:14px 35px;
     font-size:18px;
+    font-weight:600;
     border:none;
     border-radius:10px;
     background:#16a34a;
@@ -151,26 +159,30 @@ body{
     transition:.3s;
 }
 
+#restart-game:hover{
+    background:#15803d;
+}
+
 #restart-game:active{
     transform:scale(.95);
 }
 
+button:focus-visible{
+    outline:3px solid #f59e0b;
+    outline-offset:2px;
+}
+
 /* Mobile scaling */
-
 @media(max-width:600px){
-
-    .title{
-        font-size:2rem;
-    }
-
-    .score-board{
-        width:220px;
-    }
+    .title{ font-size:2rem; }
 
     #user-score,
-    #computer-score{
-        font-size:1.8rem;
-    }
+    #computer-score{ font-size:1.8rem; }
+
+    .choices-display{ gap:20px; }
+
+    .user-choice-image-container,
+    .computer-choice-image-container{ min-height:85px; }
 
     .user-choice-image,
     .computer-choice-image{
@@ -186,13 +198,5 @@ body{
     .badge{
         font-size:12px;
         padding:4px 8px;
-    }
-
-    #user-label{
-        left:-18px;
-    }
-
-    #computer-label{
-        right:-35px;
     }
 }
