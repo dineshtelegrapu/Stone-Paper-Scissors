@@ -103,7 +103,6 @@ body {
     width: var(--img);
     height: var(--img);
     border-radius: 50%;
-    border: 2px solid var(--blue);
     object-fit: cover;
 }
 
