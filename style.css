@@ -7,7 +7,7 @@
 
 :root {
     --blue: #2563eb;
-    --img: clamp(85px, 20vw, 110px);
+    --img: 110px;
 }
 
 body {
@@ -30,7 +30,7 @@ body {
 }
 
 .title {
-    font-size: clamp(2rem, 6vw, 2.5rem);
+    font-size: 2.5rem;
     color: #1f2937;
     margin-bottom: 25px;
 }
@@ -58,7 +58,7 @@ body {
 #user-score,
 #computer-score,
 .colon {
-    font-size: clamp(1.8rem, 5vw, 2.2rem);
+    font-size: 2.2rem;
     font-weight: 700;
     color: #111827;
 }
